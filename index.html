@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alexander Duckworth-Hu: Data Science Portfolio</title>
-  <meta name="description" content="Data scientist building decision-support tools for humanitarian analytics, sustainable finance, clinical machine learning, educational genomics, and industrial monitoring. Seven case studies with measurable results." />
+  <meta name="description" content="Data scientist building decision-support tools for humanitarian analytics, sustainable finance, clinical machine learning, educational genomics, and industrial monitoring. Case studies with documented data limits and evaluation metrics." />
   <meta property="og:title" content="Alexander Duckworth-Hu: Data Science Portfolio" />
-  <meta property="og:description" content="Decision-support dashboards, multilingual RAG, calibrated clinical machine learning, educational genomics, and predictive maintenance, with honest metrics and documented trade-offs." />
+  <meta property="og:description" content="Decision-support dashboards, multilingual RAG, a clinical machine-learning prototype, educational genomics, and predictive maintenance, with documented data limits and evaluation metrics." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20260731f" />
+  <link rel="stylesheet" href="styles.css?v=20261230b" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
 </head>
 <body>
@@ -24,6 +24,7 @@
       <a href="#projects" data-i18n="nav_case">Case studies</a>
       <a href="#personal" data-i18n="nav_personal">Personal</a>
       <a href="#more-projects" data-i18n="nav_more">More projects</a>
+      <a href="#expertise" data-i18n="nav_expertise">Expertise</a>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="https://www.linkedin.com/in/alexander-duckworth/" target="_blank" rel="noopener" class="nav-cta">LinkedIn ↗</a>
       <a href="https://github.com/alexanderduckworthhu" target="_blank" rel="noopener" class="nav-cta">GitHub ↗</a>
@@ -49,7 +50,7 @@
     <h1 data-i18n="hero_title">I build decision-support tools<br />that people can <span class="accent">interrogate</span>,<br />not just look at.</h1>
     <p class="hero-sub" data-i18n="hero_sub">
       Humanitarian analytics, sustainable finance, clinical machine learning, educational genomics, and industrial monitoring.
-      Every project ships with explicit trade-offs, reproducible pipelines, and honest metrics.
+      Each project states its data source, trade-offs, and the limits of the reported metrics.
       I work across English, French, German, and Mandarin Chinese.
     </p>
     <div class="hero-actions">
@@ -58,8 +59,8 @@
     </div>
     <div class="hero-stats">
       <div class="stat"><span class="stat-num">7</span><span class="stat-label" data-i18n="stat_projects">featured projects</span></div>
-      <div class="stat"><span class="stat-num">1</span><span class="stat-label" data-i18n="stat_paper">peer-style research paper</span></div>
-      <div class="stat"><span class="stat-num">100%</span><span class="stat-label" data-i18n="stat_repro">reproducible from clone</span></div>
+      <div class="stat"><span class="stat-num">1</span><span class="stat-label" data-i18n="stat_paper">independent research paper</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label" data-i18n="stat_repro">public project repos</span></div>
     </div>
   </div>
 </header>
@@ -68,12 +69,12 @@
   <section class="section section-alt" id="research">
     <div class="container">
       <h2 class="section-title" data-i18n="sec_research_title">Research paper</h2>
-      <p class="section-sub" data-i18n="sec_research_sub">First-author work on applying self-supervised learning to conservation-scale imagery.</p>
+      <p class="section-sub" data-i18n="sec_research_sub">Independent first-author research and a 1,150-image proof-of-concept. This is not presented as a peer-reviewed publication.</p>
 
       <article class="case paper">
         <div class="case-head">
           <div>
-            <p class="case-domain" data-i18n="r_domain">Computer vision · Self-supervised learning · Edge AI</p>
+            <p class="case-domain" data-i18n="r_domain">Independent research · Proof-of-concept · Paper proposal: edge deployment</p>
             <h3>Self-Supervised Anomaly Detection for Wildlife Conservation and Biodiversity Monitoring</h3>
           </div>
           <div class="case-links">
@@ -97,29 +98,29 @@
           <div class="case-block">
             <h4 data-i18n="r_h_approach">Approach</h4>
             <ul>
-              <li data-i18n="r_a1">SimCLR contrastive learning + Masked Autoencoding on a Vision Transformer, with temporal pretext tasks over camera-trap bursts; per-pixel reconstruction error becomes the anomaly score.</li>
-              <li data-i18n="r_a2">Multi-modal fusion of camera-trap RGB, drone thermal, and satellite multispectral streams, optimized for edge inference on NVIDIA Jetson with TensorRT FP16.</li>
+              <li data-i18n="r_a1">The paper proposes SimCLR and masked autoencoding on a Vision Transformer. The implemented proof-of-concept is SimCLR on ResNet-18 plus a feature-reconstruction decoder. The anomaly score is reconstruction error of pooled features.</li>
+              <li data-i18n="r_a2">Multi-modal fusion, temporal burst modelling, and Jetson/TensorRT deployment are proposed in the paper. They are not part of the current experiment code.</li>
             </ul>
           </div>
           <div class="case-block">
             <h4 data-i18n="r_h_evidence">Evidence &amp; projections</h4>
             <ul>
-              <li data-i18n="r_e1">Evaluated against <strong>3 public LILA BC benchmarks totaling 8.74M images</strong> (Snapshot Serengeti, WCS/iWildCam, Caltech Camera Traps).</li>
-              <li data-i18n="r_e2">A proof-of-concept on 1,150 Serengeti frames beats a pixel-MSE baseline (AUC 0.561 vs 0.544) with statistically significant error separation (p = 0.020), confirming 700 unlabeled images suffice to learn a normality representation.</li>
-              <li data-i18n="r_e3">Theoretical projections: <strong>0.93 F1 for poacher detection</strong>, 0.86 for injured animals, with ~0.04 cross-ecosystem transfer penalty.</li>
+              <li data-i18n="r_e1">The paper scopes an evaluation protocol against <strong>3 LILA BC collections totaling 8.74M images</strong>. Those collections were not used as a completed benchmark. The experiment used Snapshot Serengeti Season 1.</li>
+              <li data-i18n="r_e2">On 1,150 Serengeti frames, SSL AUC was 0.561 vs 0.544 for a pixel-MSE baseline. A Welch test on reconstruction-error means gave p = 0.020. That p-value is not a test of the AUC difference, and it does not show that 700 images are sufficient. At the validation F1 threshold, every test image was labelled anomalous.</li>
+              <li data-i18n="r_e3">Paper projections, not experimental results: <strong>0.93 F1 for poacher detection</strong>, 0.86 for injured animals, with ~0.04 cross-ecosystem transfer penalty.</li>
             </ul>
           </div>
           <div class="case-block">
             <h4 data-i18n="r_h_deploy">Deployment realism</h4>
             <ul>
-              <li data-i18n="r_d1">Complete bill of materials at <strong>$1,718 per solar-powered station</strong> (45 FPS at 10 W on Jetson Xavier NX) and a six-step field protocol requiring no machine learning expertise from rangers.</li>
-              <li data-i18n="r_d2">Honest scoping throughout: headline accuracy figures are labeled theoretical projections, with live-deployment validation named as the primary future work.</li>
+              <li data-i18n="r_d1">The paper includes a bill of materials at <strong>$1,718 per solar-powered station</strong> and cites NVIDIA’s 45 FPS / 10 W Jetson Xavier NX figure. That hardware path was not built or measured in the experiment code.</li>
+              <li data-i18n="r_d2">Headline accuracy figures in the paper are theoretical projections. Live-deployment validation is named as future work. The feasibility run is a 1,150-image Serengeti split, not a field trial.</li>
             </ul>
           </div>
         </div>
 
         <div class="tags">
-          <span>PyTorch</span><span>Vision Transformer</span><span>SimCLR</span><span>Masked Autoencoders</span><span>Contrastive learning</span><span>Anomaly detection</span><span>Multi-modal fusion</span><span>NVIDIA Jetson</span><span>TensorRT</span>
+          <span>PyTorch</span><span>SimCLR</span><span>ResNet-18</span><span>Contrastive learning</span><span>Anomaly detection</span><span>Paper proposal: ViT / MAE / Jetson</span>
         </div>
       </article>
     </div>
@@ -129,6 +130,7 @@
     <div class="container">
       <h2 class="section-title" data-i18n="sec_case_title">Case studies</h2>
       <p class="section-sub" data-i18n="sec_case_sub">Each project answers one narrow question well, with the reasoning behind every stack choice and the numbers to back it up.</p>
+      <p class="section-sub" data-i18n="sec_case_flagship">Start with Where Needs Overlap, GeoSolar AI, and CNC Spindle Health. Those three rest on a real humanitarian extract, official Swiss cadastre labels, or a tested synthetic monitoring pipeline with stated limits.</p>
 
       <!-- 1. Where Needs Overlap -->
       <article class="case">
@@ -148,15 +150,15 @@
           <div class="case-block">
             <h4 data-i18n="h_challenge">Challenge &amp; trade-offs</h4>
             <ul>
-              <li data-i18n="c1_ch1">Joined three live public APIs (HDX/IPC, UNHCR, WHO GHO) on ISO3 with documented definitions, origin vs asylum counts answer different questions, so country-of-asylum was locked in.</li>
+              <li data-i18n="c1_ch1">The pipeline can refresh HDX/IPC, UNHCR, and WHO GHO extracts and join them on ISO3. The live demo reads a committed 2026-07-14 table, not a live API call. Origin vs asylum counts answer different questions, so country-of-asylum was locked in.</li>
               <li data-i18n="c1_ch2">Deliberately <strong>no machine learning forecasting</strong>: unverifiable crisis prediction would undermine trust; the tool frames one decision question instead.</li>
             </ul>
           </div>
           <div class="case-block">
             <h4 data-i18n="h_impact">Impact</h4>
             <ul>
-              <li data-i18n="c1_im1">Surfaced <strong>3 dual-pressure countries</strong> (Sudan, Ethiopia, Chad) above both focus-set medians across ~48.6M people in IPC Phase 3+.</li>
-              <li data-i18n="c1_im2">Coverage gaps flagged explicitly rather than silently imputed.</li>
+              <li data-i18n="c1_im1"><strong>3 countries</strong> (Sudan, Ethiopia, Chad) sit at or above both focus-set medians for IPC Phase 3+ share and hosted displacement. Across 7 countries with a current Phase 3+ estimate, the extract sums to ~48.6M people. That sum is not a count of people who are both food-insecure and displaced.</li>
+              <li data-i18n="c1_im2">Missing IPC stays blank. South Sudan has no current national Phase 3+ row. Ethiopia’s current IPC row is May 2021, so it is not aligned with 2024 displacement.</li>
             </ul>
           </div>
         </div>
@@ -190,7 +192,7 @@
           <div class="case-block">
             <h4 data-i18n="h_impact">Impact</h4>
             <ul>
-              <li data-i18n="c2_im1"><strong>Precision@5 = 0.65 · MRR = 0.938</strong> on a golden-query eval set, reproducible with one command.</li>
+              <li data-i18n="c2_im1"><strong>Document-level Precision@5 = 0.65 · Recall@5 = 0.812 · Hit@5 = 1.0 · NDCG@5 = 0.812 · MRR = 0.938</strong> on 8 golden queries over 6 sample documents / 18 passages. English n=5 and French n=3 are reported separately in the eval file. This is a retrieval smoke test, not a faithfulness or citation evaluation.</li>
               <li data-i18n="c2_im2"><strong>Nine answer languages</strong> (EN/FR/DE/IT/PT/ES/AR/ZH/RU) with an extractive fallback that works without any API key.</li>
             </ul>
           </div>
@@ -213,7 +215,7 @@
             <a href="https://github.com/alexanderduckworthhu/icu-mortality-vital-shap" target="_blank" rel="noopener" class="btn btn-small" data-i18n="btn_code">Code ↗</a>
           </div>
         </div>
-        <p class="case-hook" data-i18n="c3_hook">Calibrated short-horizon mortality risk from vital-sign time series, plus a SHAP heatmap showing <em>which vital × lookback window</em> pushed each score, so clinicians can agree, challenge, or investigate.</p>
+        <p class="case-hook" data-i18n="c3_hook">A research prototype for calibrated 48-hour mortality risk from vital-sign time series, plus a SHAP heatmap showing <em>which vital × lookback window</em> pushed each score. The public demo uses synthetic stays. It is not a clinically validated device.</p>
         <div class="case-grid">
           <div class="case-block">
             <h4 data-i18n="h_challenge">Challenge &amp; trade-offs</h4>
@@ -225,7 +227,7 @@
           <div class="case-block">
             <h4 data-i18n="h_impact">Impact</h4>
             <ul>
-              <li data-i18n="c3_im1">Full pipeline from raw vitals to calibrated probability + attribution, reproducible in three commands; MIMIC-III integration path documented under PhysioNet DUA.</li>
+              <li data-i18n="c3_im1">Public demo metrics are from synthetic stays. Held-out AUROC of 1.0 on that cohort is a pipeline check, not clinical performance. MIMIC-III integration is documented and not completed.</li>
               <li data-i18n="c3_im2">Dedicated ethics &amp; uncertainty guidance shipped alongside the model.</li>
             </ul>
           </div>
@@ -248,7 +250,7 @@
             <a href="https://github.com/alexanderduckworthhu/snp-trait-explorer" target="_blank" rel="noopener" class="btn btn-small" data-i18n="btn_code">Code ↗</a>
           </div>
         </div>
-        <p class="case-hook" data-i18n="c8_hook">Turns raw SNP genotype files into plain-English, non-medical trait notes using public 1000 Genomes chr22 genotypes and curated GWAS Catalog associations.</p>
+        <p class="case-hook" data-i18n="c8_hook">Turns raw SNP genotype files into plain-English, non-medical trait notes using curated GWAS Catalog associations. The public Streamlit demo runs without PostgreSQL: charts use fallback counts. The committed ancestry classifier is trained on 1000 Genomes phase 3 chr22 dosages; held-out accuracy is 57.7%.</p>
         <div class="case-grid">
           <div class="case-block">
             <h4 data-i18n="h_challenge">Challenge &amp; trade-offs</h4>
@@ -260,13 +262,13 @@
           <div class="case-block">
             <h4 data-i18n="h_impact">Impact</h4>
             <ul>
-              <li data-i18n="c8_im1"><strong>15 curated large-N associations</strong> on chr22; committed demo ancestry classifier for Streamlit Cloud (no runtime training).</li>
+              <li data-i18n="c8_im1"><strong>15 curated chr22 associations</strong> from the GWAS Catalog. The committed ancestry classifier is trained on 1000 Genomes phase 3 dosages. Held-out accuracy is 57.7% (bootstrap 95% CI 53.3–61.7%, n=501). The public demo still uses fallback panel counts when Postgres is absent.</li>
               <li data-i18n="c8_im2">Nine-language UI with a Behind the numbers methods page; educational disclaimers on every results view.</li>
             </ul>
           </div>
         </div>
         <div class="tags">
-          <span>Python</span><span>PostgreSQL</span><span>scikit-learn</span><span>Streamlit</span><span>Plotly</span><span>1000 Genomes</span><span>GWAS Catalog</span><span>i18n</span>
+          <span>Python</span><span>PostgreSQL path</span><span>scikit-learn</span><span>Streamlit</span><span>Plotly</span><span>GWAS Catalog</span><span>i18n</span>
         </div>
       </article>
 
@@ -295,7 +297,7 @@
           <div class="case-block">
             <h4 data-i18n="h_impact">Impact</h4>
             <ul>
-              <li data-i18n="c4_im1"><strong>42 countries scored</strong>; rank validation against ND-GAIN-like (ρ = 0.86) and INFORM-like (ρ = 0.90) references.</li>
+              <li data-i18n="c4_im1"><strong>42 countries scored from stylized teaching fixtures</strong>, not official statistics. Demo Spearman ρ = 0.86 / 0.90 is against ranks constructed from those same fixtures, not downloaded ND-GAIN or INFORM files.</li>
               <li data-i18n="c4_im2">Every build writes provenance metadata; weights are versioned in config.</li>
             </ul>
           </div>
@@ -324,19 +326,19 @@
             <h4 data-i18n="h_challenge">Challenge &amp; trade-offs</h4>
             <ul>
               <li data-i18n="c5_ch1">Equal pillar weights as a transparent, decomposable prior, with leave-one-out sensitivity, instead of a vendor-style proprietary blend.</li>
-              <li data-i18n="c5_ch2">FinBERT for finance-domain headline tone, with a lexicon fallback that keeps the demo fully offline.</li>
+              <li data-i18n="c5_ch2">The public demo scores headlines with a lexicon fallback. FinBERT is implemented as an optional path when model weights are available.</li>
             </ul>
           </div>
           <div class="case-block">
             <h4 data-i18n="h_impact">Impact</h4>
             <ul>
-              <li data-i18n="c5_im1">Directional validation vs public letter grades: <strong>Spearman ρ = 0.49 (p ≈ 0.012), 68% agreement within ±1 notch</strong>, framed honestly as a sanity check, not vendor parity.</li>
+              <li data-i18n="c5_im1">On synthetic issuer features and illustrative letter placeholders: <strong>Spearman ρ = 0.49 (p ≈ 0.012), bootstrap 95% CI 0.20–0.72, 68% agreement within ±1 notch</strong>. This checks pipeline direction, not real ESG performance. n = 25.</li>
               <li data-i18n="c5_im2">Full drill-down UI: ranking → issuer profile → sense-check.</li>
             </ul>
           </div>
         </div>
         <div class="tags">
-          <span>Python</span><span>FinBERT</span><span>Streamlit</span><span>Plotly</span><span>Ordinal validation</span>
+          <span>Python</span><span>Lexicon fallback</span><span>Optional FinBERT</span><span>Streamlit</span><span>Plotly</span><span>Ordinal validation</span>
         </div>
       </article>
 
@@ -353,7 +355,7 @@
             <a href="https://github.com/alexanderduckworthhu/cnc-machine-health" target="_blank" rel="noopener" class="btn btn-small" data-i18n="btn_code">Code ↗</a>
           </div>
         </div>
-        <p class="case-hook" data-i18n="c6_hook">A Plotly Dash floor board that turns multivariate sensor streams into per-cell health scores, time-to-failure estimates, and maintenance notes, designed for precision-manufacturing environments where failure labels don't exist on day one.</p>
+        <p class="case-hook" data-i18n="c6_hook">A Plotly Dash floor board that turns <em>synthetic</em> multivariate sensor traces into per-cell health scores, heuristic time-to-failure estimates, and maintenance notes. The traces follow a CMAPSS-shaped degradation pattern remapped to CNC vocabulary. This is not plant data.</p>
         <div class="case-grid">
           <div class="case-block">
             <h4 data-i18n="h_challenge">Challenge &amp; trade-offs</h4>
@@ -365,7 +367,7 @@
           <div class="case-block">
             <h4 data-i18n="h_impact">Impact</h4>
             <ul>
-              <li data-i18n="c6_im1"><strong>182 scored windows across a 4-machine fleet</strong> with traffic-light thresholds matching shop-floor language (green ≥ 75 / amber ≥ 50 / red).</li>
+              <li data-i18n="c6_im1"><strong>182 scored windows across a 4-machine synthetic fleet</strong> with traffic-light thresholds matching shop-floor language (green ≥ 75 / amber ≥ 50 / red). On cycle-position labels from the simulated traces, amber/red false-alarm rate is 0.153 and late-life recall is 0.891. These are not plant failure records.</li>
               <li data-i18n="c6_im2">One click on a cell card refreshes sensor traces and maintenance notes; 8-language UI.</li>
             </ul>
           </div>
@@ -427,7 +429,7 @@
             <a href="https://github.com/alexanderduckworthhu/geosolar-ai" target="_blank" rel="noopener" class="btn btn-small" data-i18n="btn_code">Code ↗</a>
           </div>
         </div>
-        <p class="case-hook" data-i18n="c9_hook">An interactive hex-cell and each-roof map of Swiss rooftop solar suitability from <strong>100,000 official Sonnendach.ch points</strong>, with an EN / DE / FR / IT interface and no live API dependency.</p>
+        <p class="case-hook" data-i18n="c9_hook">An interactive map of Swiss rooftop solar suitability: hex neighbourhoods counted from the full <strong>10,071,755-roof</strong> Sonnendach.ch cadastre, plus an each-roof view of a <strong>100,000-roof</strong> sample, with an EN / DE / FR / IT interface and no live API dependency.</p>
         <div class="case-grid">
           <div class="case-block">
             <h4 data-i18n="h_challenge">Challenge &amp; trade-offs</h4>
@@ -464,6 +466,39 @@
     </div>
   </section>
 
+  <section class="section section-alt" id="expertise">
+    <div class="container">
+      <h2 class="section-title" data-i18n="sec_expertise_title">Technical expertise</h2>
+      <p class="section-sub" data-i18n="sec_expertise_sub">Tools used in the repositories above. Hardware deployment and clinical validation are listed only where they were actually done.</p>
+      <div class="case-grid">
+        <div class="case-block">
+          <h4 data-i18n="exp_h_data">Data and analysis</h4>
+          <ul>
+            <li data-i18n="exp_data">Python, pandas, SQL, public APIs, provenance metadata, and missing-data handling that leaves gaps blank.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 data-i18n="exp_h_ml">Machine learning</h4>
+          <ul>
+            <li data-i18n="exp_ml">scikit-learn, calibration, SHAP, Isolation Forest, retrieval evaluation, and a PyTorch SimCLR proof-of-concept.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 data-i18n="exp_h_apps">Apps and communication</h4>
+          <ul>
+            <li data-i18n="exp_apps">Streamlit, Plotly Dash, Leaflet, multilingual interfaces, and GitHub Pages project write-ups.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4 data-i18n="exp_h_limits">What is not claimed</h4>
+          <ul>
+            <li data-i18n="exp_limits">No MIMIC clinical validation, no Jetson measurement, no live ND-GAIN or INFORM files, and no licensed ESG vendor grades.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="about">
     <div class="container about">
       <h2 class="section-title" data-i18n="sec_about_title">About me</h2>
@@ -476,9 +511,9 @@
             educational genomics, and industrial condition monitoring.
           </p>
           <p data-i18n="about_p2">
-            Common threads across everything I build: reproducible pipelines from a fresh clone,
-            documented data provenance and licensing, multilingual interfaces, and metrics reported
-            with their limitations, not just their headline value.
+            Common threads across everything I build: pipelines that can be rerun from the repository,
+            documented data provenance, multilingual interfaces, and metrics reported with their
+            limitations, including when the current demo still uses fixtures or synthetic data.
           </p>
           <p data-i18n="about_p3">
             Away from the keyboard I'm usually on the mats for Judo or Muay Thai, out hiking or climbing,
@@ -504,8 +539,8 @@
   </div>
 </footer>
 
-<script src="i18n-simple.js?v=20261229a"></script>
-<script src="i18n.js?v=20261229a"></script>
+<script src="i18n-simple.js?v=20261230b"></script>
+<script src="i18n.js?v=20261230b"></script>
 <script src="script.js?v=20261010a"></script>
 </body>
 </html>
