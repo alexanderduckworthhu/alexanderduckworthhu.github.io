@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230b" />
+  <link rel="stylesheet" href="styles.css?v=20261230c" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
 </head>
 <body>
@@ -106,7 +106,7 @@
             <h4 data-i18n="r_h_evidence">Evidence &amp; projections</h4>
             <ul>
               <li data-i18n="r_e1">The paper scopes an evaluation protocol against <strong>3 LILA BC collections totaling 8.74M images</strong>. Those collections were not used as a completed benchmark. The experiment used Snapshot Serengeti Season 1.</li>
-              <li data-i18n="r_e2">On 1,150 Serengeti frames, SSL AUC was 0.561 vs 0.544 for a pixel-MSE baseline. A Welch test on reconstruction-error means gave p = 0.020. That p-value is not a test of the AUC difference, and it does not show that 700 images are sufficient. At the validation F1 threshold, every test image was labelled anomalous.</li>
+              <li data-i18n="r_e2">On 1,150 Serengeti frames, one Apple MPS run gave SSL AUC 0.602 (bootstrap 95% CI 0.535–0.668) versus 0.544 for pixel MSE (CI 0.482–0.608). The intervals overlap. Welch p = 0.011 and permutation p = 0.012 test mean reconstruction error, not the AUC gap, and they treat images as independent. The F1 of 0.662 came from a threshold that labelled 149 of 150 normal test images anomalous.</li>
               <li data-i18n="r_e3">Paper projections, not experimental results: <strong>0.93 F1 for poacher detection</strong>, 0.86 for injured animals, with ~0.04 cross-ecosystem transfer penalty.</li>
             </ul>
           </div>
@@ -539,8 +539,8 @@
   </div>
 </footer>
 
-<script src="i18n-simple.js?v=20261230b"></script>
-<script src="i18n.js?v=20261230b"></script>
+<script src="i18n-simple.js?v=20261230c"></script>
+<script src="i18n.js?v=20261230c"></script>
 <script src="script.js?v=20261010a"></script>
 </body>
 </html>
